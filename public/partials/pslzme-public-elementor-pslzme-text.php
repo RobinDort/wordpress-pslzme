@@ -24,10 +24,21 @@ $varsSet = $decryptionController->vars_set();
 
 ?>
 
-<?php if ($varsSet && $personalizedText !== '') : ?>
-    <div class="pslzme-text ce_text block">
-        <?= wp_kses_post($personalizedText) ?>
-    </div>
+<?php if ($varsSet) : ?>
+
+    <!-- print the personalized text if set -->
+    <?php if (!empty($personalizedText)): ?>
+        <div class="pslzme-text ce_text block">
+            <?= wp_kses_post($personalizedText) ?>
+        </div>
+
+    <!-- print the unpersonalized text also when personalisation is set but no personalized text has been entered -->
+    <?php else: ?>
+        <div class="pslzme-text ce_text block">
+            <?= wp_kses_post($unpersonalizedText) ?>
+        </div>
+    <?php endif; ?>
+    
 <?php else : ?>
     <?php if ($showUnpersonalizedText === 'yes') : ?>
         <div class="pslzme-text ce_text block">

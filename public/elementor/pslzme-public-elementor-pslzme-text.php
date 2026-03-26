@@ -64,12 +64,19 @@ class ElementorWidgetPslzmeText extends \Elementor\Widget_Base {
 
         $shouldRender = false;
 
-        if ($varsSet && !empty($personalizedText)) {
-            $shouldRender = true;
-        }
 
-        if (!$varsSet && $showUnpersonalized === 'yes' && !empty($unpersonalizedText)) {
-            $shouldRender = true;
+        if ($varsSet) {
+            if (!empty($personalizedText)) {
+                $shouldRender = true;
+            } else {
+                if (!empty($unpersonalizedText) && $showUnpersonalized === 'yes') {
+                    $shouldRender = true;
+                }
+            }
+        } else {
+            if (!empty($unpersonalizedText) && $showUnpersonalized === 'yes') {
+                $shouldRender = true;
+            }
         }
 
         if (!$shouldRender) {
