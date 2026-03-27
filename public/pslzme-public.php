@@ -279,9 +279,19 @@ class Pslzme_Public {
 		?>
 		<div <?= get_block_wrapper_attributes(); ?>>
 			<?php if ($varsSet): ?>
-				<div class="personalized-text-content">
-					<?= wp_kses_post($personalized_text); ?>
-				</div>
+				<!-- Print the personalized text when not empty -->
+				 <?php if (!empty($personalized_text)): ?>
+					<div class="personalized-text-content">
+						<?= wp_kses_post($personalized_text); ?>
+					</div>
+				<?php else: ?>
+					<!-- personalized text is empty. Print unpersonalized text when set to true -->
+					<?php if ($show_unpersonalized): ?>
+						<div class="unpersonalized-text-content">
+							<?= wp_kses_post($unpersonalized_text); ?>
+						</div>
+					<?php endif; ?>
+				<?php endif; ?>
 			<?php elseif ($show_unpersonalized): ?>
 				<div class="unpersonalized-text-content">
 					<?= wp_kses_post($unpersonalized_text); ?>
