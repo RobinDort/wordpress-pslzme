@@ -60,13 +60,17 @@
 
 .pslzme-marquee-text {
 	height: 100%;
-	overflow: clip;
+	overflow: hidden;
 }
 
 .pslzme-marquee-text-track {
-	width: max-content;
-	height: 100%;
+	--marquee-gap: 1rem;
+	--marquee-shift: calc(-50% - var(--marquee-gap) / 2);
+
 	display: flex;
+	width: 200%;
+	height: 100%;
+	gap: var(--marquee-gap);
 }
 
 .pslzme-marquee-text-anim-left {
@@ -78,9 +82,8 @@
 }
 
 .pslzme-marquee-item {
-	flex: 0 0 auto;
+	flex: 1 0 auto;
 	display: flex;
-	justify-content: center;
 	align-items: center;
 	white-space: nowrap;
 }
@@ -110,20 +113,20 @@
 }
 
 @keyframes marquee-content-left {
-	0% {
+	from {
 		transform: translateX(0);
 	}
-	100% {
-		transform: translateX(-50%);
+	to {
+		transform: translateX(var(--marquee-shift));
 	}
 }
 
 @keyframes marquee-content-right {
-	0% {
-		transform: translateX(-50%);
+	from {
+		transform: translateX(var(--marquee-shift));
 	}
-	100% {
-		transform: translateX(0%);
+	to {
+		transform: translateX(0);
 	}
 }
 

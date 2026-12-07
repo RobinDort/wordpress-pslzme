@@ -446,7 +446,8 @@ class ElementorWidgetPslzmeImage extends \Elementor\Widget_Base {
                     'vh' => ['min' => 0, 'max' => 100],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .pslzme-ov-image-container' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .pslzme-background-figure' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .pslzme-foreground-figure' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );

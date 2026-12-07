@@ -47,6 +47,13 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
      */
     protected function render(): void {
         $settings = $this->get_settings_for_display();
+
+        // get the text and render it manually to apply individual shortcodes for the divider
+        // $decryptionController = DecryptionController::get_instance();
+        // $varsSet = $decryptionController->vars_set();
+        // $content = $varsSet && !empty($settings['marquee_personalized_text']) ? $settings['marquee_personalized_text'] : $settings['marquee_unpersonalized_text'];
+        // $content = $this->render_spinner_shortcode($content, $settings);
+        // $this->content = $content;
         $this->add_render_attribute(
             'wrapper',
             'class',
@@ -73,7 +80,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
 			'marquee_personalized_text',
 			[
 				'label' => esc_html__( 'Personalized Text', 'pslzme' ),
-				'type' => \Elementor\Controls_Manager::WYSIWYG,
+				'type' => \Elementor\Controls_Manager::TEXT,
 			]
 		);
 
@@ -81,7 +88,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
 			'marquee_unpersonalized_text',
 			[
 				'label' => esc_html__( 'Unpersonalized Text', 'pslzme' ),
-				'type' => \Elementor\Controls_Manager::WYSIWYG,
+				'type' => \Elementor\Controls_Manager::TEXT,
 			]
 		);
 
@@ -106,7 +113,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'style_section_text',
             [
-                'label' => esc_html__('Text Styling', 'pslzme'),
+                'label' => esc_html__('Font Style', 'pslzme'),
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
@@ -161,9 +168,166 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
             ]
         );
 
+
+        $this->add_control(
+            'marquee_outline',
+            [
+                'label' => esc_html__('Marquee text stroke', 'pslzme'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('On', 'pslzme'),
+                'label_off' => esc_html__('Off', 'pslzme'),
+                'return_value' => 'no',
+                'default' => 'no',
+                'selectors' => [
+                    '{{WRAPPER}} .pslzme-marquee-text' =>
+                        'color: transparent; -webkit-text-stroke: var(--pslzme-marquee-stroke-width, 2px) var(--pslzme-marquee-stroke-color, #b4a0ff);',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'marquee_stroke_width',
+            [
+                'label' => esc_html__('Marquee stroke width', 'pslzme'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [ 'min' => 1, 'max' => 10 ],
+                    'em' => [ 'min' => 0.1, 'max' => 5 ],
+                    'rem'=> [ 'min' => 0.1, 'max' => 5 ],
+                ],
+                'condition' => [
+                    'marquee_outline' => 'yes',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .pslzme-marquee-text' =>
+                        '--pslzme-marquee-stroke-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'marquee_outline_color',
+            [
+                'label' => esc_html__( 'Marquee stroke color', 'pslzme' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#b4a0ff',
+                'condition' => [
+                    'marquee_outline' => 'yes',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .pslzme-marquee-text' =>
+                        '--pslzme-marquee-stroke-color: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
+
+         $this->start_controls_section(
+            'style_section_divider',
+            [
+                'label' => esc_html__('Divider Styling', 'pslzme'),
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'pslzme_marquee_divider',
+            [
+                'label' => esc_html__( 'Pslzme marquee divider', 'pslzme' ),
+                'type' => \Elementor\Controls_Manager::MEDIA,
+                'media_types' => ['svg'],
+                'default' => [
+                    'url' => \Elementor\Utils::get_placeholder_image_src(), 
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'pslzme_marquee_divider_size',
+            [
+                'label' => esc_html__('Pslzme marquee divider size', "pslzme"),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'vh' ],
+                'range' => [
+					'px' => [
+						'min' => 10,
+						'max' => 300,
+						'step' => 1,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 19
+                    ],
+                    'rem' => [
+                        'min' => 1,
+                        'max' => 19
+                    ],
+                    'default' => [
+                        'unit' => 'px',
+                        'size' => 100,
+				    ],
+				],
+            ]
+        );
+
+        $this->end_controls_section();
+
     }
 
+    
+    /* 
+    private function render_spinner_shortcode($text, $settings) {
+        $divider = $settings['pslzme_marquee_divider'];
+        // $size = $settings['pslzme_marquee_divider_size']['size'] ?? 100;
+        // $unit = $settings['pslzme_marquee_divider_size']['unit'] ?? 'px';
+
+        $spinner_html = '';
+
+        if (!empty($divider['id'])) {
+            $file_path = get_attached_file($divider['id']);
+
+            if ($file_path && file_exists($file_path)) {
+                $svg = file_get_contents($file_path);
+
+                $svg = preg_replace(
+                    '/<svg\b([^>]*)>/i',
+                    '<svg$1 viewBox="0 0 120 120">',
+                    $svg,
+                    1
+                );
+
+                // Wrap SVG in a flex container to center it
+                $spinner_html = sprintf(
+                    '<span class="pslzme-spinner" style="display:flex;align-items:center;justify-content:center;">
+                        %1$s
+                    </span>',
+                    $svg
+                );
+
+                // Instead of replacing inline, we append it AFTER the <p> tags
+                if (preg_match_all('/(<p.*?>.*?<\/p>)/is', $text, $matches)) {
+                    foreach ($matches[0] as $p_tag) {
+                        // Replace the original <p> with <p> + spinner
+                        $text = str_replace($p_tag, $p_tag . '[pslzme-spinner]', $text);
+                    }
+                } else {
+                    // No <p> tags, append at the end
+                    $text .= '[pslzme-spinner]';
+                }
+                // Now replace the shortcode with actual SVG
+                $text = str_replace('[pslzme-spinner]', $spinner_html, $text);
+            }
+        }
+
+        return $text;
+    }
+    */
 }
 
 
