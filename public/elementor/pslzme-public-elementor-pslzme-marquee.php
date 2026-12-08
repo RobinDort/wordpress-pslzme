@@ -41,6 +41,12 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
         $this->add_style_controls();
     }
 
+
+    public function get_script_depends(): array {
+        wp_register_script( 'pslzme-marquee', plugin_dir_url( __FILE__ ) . '../js/marquee/pslzme-marquee.js', array('pslzme-gsap', 'jquery', 'elementor-frontend'), null, true );
+        return [ 'pslzme-marquee' ];
+    }
+
 	/**
      * This function renders the widget and outputs its content.
      * @location /public/partials/pslzme-public-elementor-pslzme-text.php'
@@ -69,7 +75,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
 
     private function add_content_controls(): void {
         $this->start_controls_section(
-			'content_section_marquee',
+			'content_section_marquee_personalized',
 			[
 				'label' => esc_html__('Personalized Text Section', 'pslzme'),
 				'tab' 	=> \Elementor\Controls_Manager::TAB_CONTENT, 
@@ -84,6 +90,24 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
 			]
 		);
 
+        $this->add_control(
+			'marquee_personalized_text_two',
+			[
+				'label' => esc_html__( 'Personalized Text Two', 'pslzme' ),
+				'type' => \Elementor\Controls_Manager::TEXT,
+			]
+		);
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'content_section_marquee_unpersonalized',
+            [
+                'label' => esc_html__('Unpersonalized Text Section', 'pslzme'),
+                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
          $this->add_control(
 			'marquee_unpersonalized_text',
 			[
@@ -93,17 +117,12 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
 		);
 
         $this->add_control(
-            'marquee_text_direction', 
-            [
-                'label' => esc_html__('Marquee Text Direction', "'pslzme"),
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'options' => [
-                    'left' => esc_html__("Left", "pslzme"),
-                    'right' => esc_html__("Right", "pslzme")
-                ],
-				'default' => 'left'
-            ]
-        );
+			'marquee_unpersonalized_text_two',
+			[
+				'label' => esc_html__( 'Unpersonalized Text Two', 'pslzme' ),
+				'type' => \Elementor\Controls_Manager::TEXT,
+			]
+		);
 
         $this->end_controls_section();
     }
@@ -146,7 +165,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'text_typography',
-                'selector' => '{{WRAPPER}} .pslzme-marquee',
+                'selector' => '{{WRAPPER}} .pslzme-marquee-item p',
             ]
         );
 
@@ -176,10 +195,10 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'label_on' => esc_html__('On', 'pslzme'),
                 'label_off' => esc_html__('Off', 'pslzme'),
-                'return_value' => 'no',
-                'default' => 'no',
+                'return_value' => 'yes',
+                'default' => '',
                 'selectors' => [
-                    '{{WRAPPER}} .pslzme-marquee-text' =>
+                    '{{WRAPPER}} .pslzme-marquee-item' =>
                         'color: transparent; -webkit-text-stroke: var(--pslzme-marquee-stroke-width, 2px) var(--pslzme-marquee-stroke-color, #b4a0ff);',
                 ],
             ]
@@ -200,7 +219,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
                     'marquee_outline' => 'yes',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .pslzme-marquee-text' =>
+                    '{{WRAPPER}} .pslzme-marquee-item' =>
                         '--pslzme-marquee-stroke-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
@@ -216,7 +235,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
                     'marquee_outline' => 'yes',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .pslzme-marquee-text' =>
+                    '{{WRAPPER}} .pslzme-marquee-item' =>
                         '--pslzme-marquee-stroke-color: {{VALUE}};',
                 ],
             ]
@@ -224,7 +243,7 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
 
         $this->end_controls_section();
 
-         $this->start_controls_section(
+        $this->start_controls_section(
             'style_section_divider',
             [
                 'label' => esc_html__('Divider Styling', 'pslzme'),
@@ -273,8 +292,68 @@ class ElementorWidgetPslzmeMarquee extends \Elementor\Widget_Base {
                         'size' => 100,
 				    ],
 				],
+                'selectors' => [
+                    '{{WRAPPER}} .pslzme-marquee-divider' =>
+                        'width: {{SIZE}}{{UNIT}};',
+                ],
             ]
         );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'style_section_animation',
+            [
+                'label' => esc_html__('Animation Styling', 'pslzme'),
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+
+        $this->add_responsive_control(
+            'pslzme_marquee_animation_speed',
+            [
+                'label' => esc_html__('Pslzme marquee animation speed', "pslzme"),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 's', 'ms' ],
+                'range' => [
+					's' => [
+						'min' => 1,
+                        'max' => 100,
+						'step' => 0.1,
+					],
+					'ms' => [
+						'min' => 1000,
+                        'max' => 100000,
+                        'step' => 100,
+					],
+                    'default' => [
+                        'unit' => 's',
+                        'size' => 1,
+				    ],
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .pslzme-marquee' =>
+                        '--pslzme-marquee-duration: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+
+
+        $this->add_control(
+            'marquee_animation_direction', 
+            [
+                'label' => esc_html__('Marquee Animation Direction', 'pslzme'),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'left' => esc_html__("Left", "pslzme"),
+                    'right' => esc_html__("Right", "pslzme")
+                ],
+				'default' => 'left'
+            ]
+        );
+
 
         $this->end_controls_section();
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-26T09:19:04+00:00\n"
+"POT-Creation-Date: 2026-12-08T11:47:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pslzme\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: pslzme.php
 #: admin/pslzme-admin.php:406
-#: public/pslzme-public.php:248
+#: public/pslzme-public.php:251
 msgid "Pslzme"
 msgstr ""
 
@@ -231,7 +231,7 @@ msgstr ""
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:290
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:304
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:333
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:125
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:132
 #: public/partials/pslzme-public-cookiebanner.php:52
 #: build/pslzme-3d-text/index.js:1
 #: src/pslzme-3d-text/edit.js:36
@@ -245,7 +245,7 @@ msgstr ""
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:291
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:305
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:334
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:126
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:133
 #: public/partials/pslzme-public-cookiebanner.php:53
 #: build/pslzme-3d-text/index.js:1
 #: src/pslzme-3d-text/edit.js:32
@@ -336,8 +336,8 @@ msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:317
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:100
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:228
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:95
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:206
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:351
 #: build/pslzme-marquee/index.js:1
 #: src/pslzme-marquee/edit.js:42
 msgid "Right"
@@ -345,8 +345,8 @@ msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-3d-text.php:318
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:92
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:220
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:94
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:198
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:350
 #: build/pslzme-marquee/index.js:1
 #: src/pslzme-marquee/edit.js:41
 msgid "Left"
@@ -560,22 +560,22 @@ msgid "Pslzme content unpersonalized video options"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-content.php:362
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:528
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:485
 msgid "Thumbnail"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-content.php:363
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:529
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:486
 msgid "Medium"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-content.php:364
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:530
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:487
 msgid "Large"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-content.php:365
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:531
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:488
 msgid "Full"
 msgstr ""
 
@@ -585,7 +585,7 @@ msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:19
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:316
+#: src/pslzme-image/edit.js:365
 msgid "Pslzme Image Widget"
 msgstr ""
 
@@ -598,162 +598,144 @@ msgid "Unpersonalized Texts"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:81
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:83
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:115
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:114
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:122
 #: build/pslzme-image/index.js:1
 #: build/pslzme-marquee/index.js:1
 #: build/pslzme-text/index.js:1
-#: src/pslzme-image/edit.js:344
+#: src/pslzme-image/edit.js:393
 #: src/pslzme-marquee/edit.js:32
 #: src/pslzme-text/edit.js:23
 msgid "Unpersonalized Text"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:83
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:211
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:189
 msgid "Personalized text"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:88
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:216
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:194
 msgid "Horizontal Position"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:96
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:224
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:202
 msgid "Center"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-image.php:109
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:237
-msgid "Vertical Position"
-msgstr ""
-
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:113
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:241
-msgid "Top"
-msgstr ""
-
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:117
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:245
-msgid "Middle"
-msgstr ""
-
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:121
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:249
-msgid "Bottom"
-msgstr ""
-
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:130
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:258
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:215
 #: build/pslzme-image/index.js:1
 #: src/pslzme-image/edit.js:109
 msgid "Pslzme image text spacing"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:144
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:272
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:123
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:229
+#: build/pslzme-image/index.js:1
+#: src/pslzme-image/edit.js:158
 msgid "Pslzme image text padding"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:165
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:293
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:144
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:250
 msgid "Unpersonalized text example #1"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:196
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:174
 msgid "Pslzme Image Personalized Section"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:204
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:182
 msgid "Personalized Texts"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:209
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:75
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:97
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:187
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:88
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:104
 #: build/pslzme-image/index.js:1
 #: build/pslzme-marquee/index.js:1
 #: build/pslzme-text/index.js:1
-#: src/pslzme-image/edit.js:329
+#: src/pslzme-image/edit.js:378
 #: src/pslzme-marquee/edit.js:26
 #: src/pslzme-text/edit.js:14
 msgid "Personalized Text"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:325
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:281
 msgid "Pslzme Image Settings"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:333
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:289
 msgid "Pslzme image dimensions"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:354
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:310
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:167
+#: src/pslzme-image/edit.js:216
 msgid "Pslzme image background"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:365
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:321
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:186
+#: src/pslzme-image/edit.js:235
 msgid "Pslzme image background size"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:375
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:331
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:193
+#: src/pslzme-image/edit.js:242
 msgid "Pslzme image background alt text"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:384
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:340
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:199
+#: src/pslzme-image/edit.js:248
 msgid "Pslzme image background title"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:393
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:349
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:215
+#: src/pslzme-image/edit.js:264
 msgid "Pslzme image foreground"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:404
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:360
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:234
+#: src/pslzme-image/edit.js:283
 msgid "Pslzme image foreground size"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:414
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:370
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:241
+#: src/pslzme-image/edit.js:290
 msgid "Pslzme image foreground alt text"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:423
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:379
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:247
+#: src/pslzme-image/edit.js:296
 msgid "Pslzme image foreground title"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:436
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:392
 msgid "Pslzme Image Style Section"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:452
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:408
 msgid "Pslzme image width"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:468
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:424
 msgid "Pslzme image max width"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:484
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:440
 msgid "Pslzme image height"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-image.php:502
+#: public/elementor/pslzme-public-elementor-pslzme-image.php:459
 msgid "Pslzme image border radius"
 msgstr ""
 
@@ -761,8 +743,8 @@ msgstr ""
 msgid "Pslzme Marquee Widget"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:67
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:89
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:80
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:96
 #: build/pslzme-marquee/index.js:1
 #: build/pslzme-text/index.js:1
 #: src/pslzme-marquee/edit.js:24
@@ -770,25 +752,83 @@ msgstr ""
 msgid "Personalized Text Section"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:109
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:141
-msgid "Text Styling"
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:96
+msgid "Personalized Text Two"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:118
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:106
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:114
+#: build/pslzme-text/index.js:1
+#: src/pslzme-text/edit.js:21
+msgid "Unpersonalized Text Section"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:122
+msgid "Unpersonalized Text Two"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:135
+msgid "Font Style"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:144
 #: build/pslzme-marquee/index.js:1
 #: src/pslzme-marquee/edit.js:54
 msgid "Marquee Text Color"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:129
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:155
 msgid "Marquee background Color"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:149
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:175
 #: build/pslzme-marquee/index.js:1
 #: src/pslzme-marquee/edit.js:116
 msgid "Marquee container height"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:194
+msgid "Marquee text stroke"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:196
+msgid "On"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:197
+msgid "Off"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:210
+msgid "Marquee stroke width"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:231
+msgid "Marquee stroke color"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:249
+msgid "Divider Styling"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:257
+msgid "Pslzme marquee divider"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:269
+msgid "Pslzme marquee divider size"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:307
+msgid "Animation Styling"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:316
+msgid "Pslzme marquee animation speed"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-marquee.php:347
+msgid "Marquee Animation Direction"
 msgstr ""
 
 #: public/elementor/pslzme-public-elementor-pslzme-text.php:19
@@ -797,17 +837,15 @@ msgstr ""
 msgid "Pslzme Text Widget"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:107
-#: build/pslzme-text/index.js:1
-#: src/pslzme-text/edit.js:21
-msgid "Unpersonalized Text Section"
-msgstr ""
-
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:123
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:130
 msgid "Show unpersonalized text"
 msgstr ""
 
-#: public/elementor/pslzme-public-elementor-pslzme-text.php:158
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:148
+msgid "Text Styling"
+msgstr ""
+
+#: public/elementor/pslzme-public-elementor-pslzme-text.php:165
 msgid "Pslzme Text Color"
 msgstr ""
 
@@ -857,8 +895,8 @@ msgstr ""
 
 #: public/partials/pslzme-public-elementor-pslzme-content.php:126
 #: public/partials/pslzme-public-elementor-pslzme-content.php:163
-#: public/pslzme-public.php:376
-#: public/pslzme-public.php:396
+#: public/pslzme-public.php:389
+#: public/pslzme-public.php:409
 msgid "Your browser does not support the video tag."
 msgstr ""
 
@@ -970,52 +1008,77 @@ msgid "Pslzme text dimension Unit"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:174
+#: src/pslzme-image/edit.js:162
+msgid "Pslzme text padding Top"
+msgstr ""
+
+#: build/pslzme-image/index.js:1
+#: src/pslzme-image/edit.js:169
+msgid "Pslzme text padding Right"
+msgstr ""
+
+#: build/pslzme-image/index.js:1
+#: src/pslzme-image/edit.js:176
+msgid "Pslzme text padding Bottom"
+msgstr ""
+
+#: build/pslzme-image/index.js:1
+#: src/pslzme-image/edit.js:183
+msgid "Pslzme text padding Left"
+msgstr ""
+
+#: build/pslzme-image/index.js:1
+#: src/pslzme-image/edit.js:194
+msgid "Pslzme text padding Unit"
+msgstr ""
+
+#: build/pslzme-image/index.js:1
+#: src/pslzme-image/edit.js:223
 msgid "Delete Background Image"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:222
+#: src/pslzme-image/edit.js:271
 msgid "Delete Foreground Image"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:257
+#: src/pslzme-image/edit.js:306
 msgid "Pslzme 3D image styles"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:259
+#: src/pslzme-image/edit.js:308
 msgid "Pslzme image container width"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:267
+#: src/pslzme-image/edit.js:316
 msgid "Pslzme 3D image container max width"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:275
+#: src/pslzme-image/edit.js:324
 msgid "Pslzme 3D image container height"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:285
+#: src/pslzme-image/edit.js:334
 msgid "Pslzme image container border radius top-left"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:292
+#: src/pslzme-image/edit.js:341
 msgid "Pslzme image container border radius top-right"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:299
+#: src/pslzme-image/edit.js:348
 msgid "Pslzme image container border radius bottom-right"
 msgstr ""
 
 #: build/pslzme-image/index.js:1
-#: src/pslzme-image/edit.js:306
+#: src/pslzme-image/edit.js:355
 msgid "Pslzme image container border radius bottom-left"
 msgstr ""
 

@@ -102,6 +102,9 @@ class Pslzme_Public {
 		// Import 3D script as module
 		wp_enqueue_script( $this->pslzme . "-3d", plugin_dir_url( __FILE__ ) . 'js/bundles/pslzme-3d.bundle.js', array(), $this->version, true );
 
+		// gsap
+		wp_enqueue_script( $this->pslzme . "-gsap", plugin_dir_url( __FILE__ ) . 'js/gsap/gsap.min.js', array(), $this->version, true );
+
 
 		wp_localize_script(
 			$this->pslzme . "-min", // JS handle

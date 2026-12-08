@@ -15,50 +15,78 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-$textDirection = $settings['marquee_text_direction'] ?? 'left';
-
-$allowed_html = [
-    'h1' => ['class' => true],
-    'h2' => ['class' => true],
-    'h3' => ['class' => true],
-    'h4' => ['class' => true],
-    'h5' => ['class' => true],
-    'h6' => ['class' => true],
-    'p'  => ['class' => true],
-    'span' => [
-        'class' => true,
-        'style' => true,
-    ],
-    'img' => ['class'=>true,'src'=>true,'alt'=>true,'width'=>true,'height'=>true],
-    'svg' => ['xmlns'=>true,'viewBox'=>true,'width'=>true,'height'=>true,'fill'=>true,'class'=>true],
-    'path' => ['d'=>true,'fill'=>true],
-    'g' => ['fill'=>true],
-];
+$animationDirection = $settings['marquee_animation_direction'] ?? 'left';
+$divider_id = absint( $settings['pslzme_marquee_divider']['id'] ?? 0 );
+$divider_url = $divider_id ? wp_get_attachment_url( $divider_id ) : '';
 
 $decryptionController = DecryptionController::get_instance();
 $varsSet = $decryptionController->vars_set();
 
 
-$content = '';
+$content_one = '';
+$content_two = '';
 
 if ($varsSet && !empty($settings['marquee_personalized_text'])) {
-    $content = $settings['marquee_personalized_text'];
+    $content_one = $settings['marquee_personalized_text'];
 } else {
-    $content = $settings['marquee_unpersonalized_text'];
+    $content_one = $settings['marquee_unpersonalized_text'];
+}
+
+if ($varsSet && !empty($settings['marquee_personalized_text_two'])) {
+    $content_two = $settings['marquee_personalized_text_two'];
+} else {
+    if (!empty($settings['marquee_unpersonalized_text_two'])) {
+        $content_two = $settings['marquee_unpersonalized_text_two'];
+    } else {
+        $content_two = $settings['marquee_unpersonalized_text'];
+    }
 }
 
 ?>
 
-<?php if (!empty($content)) : ?>
+<?php if (!empty($content_one)) : ?>
     <div class="pslzme-marquee">
-        <div class="pslzme-marquee-text">
-            <div class="pslzme-marquee-text-track <?= $textDirection === 'left' ? 'pslzme-marquee-text-anim-left' : 'pslzme-marquee-text-anim-right' ?> ">
-                <div class="pslzme-marquee-item">
-                    <p><?php echo esc_html( $content ); ?></p>
-                </div>
-                <div class="pslzme-marquee-item">
-                    <p><?php echo esc_html( $content ); ?></p>
-                </div>
+        <div class="pslzme-marquee-item <?= $animationDirection === 'left' ? 'pslzme-marquee-text-anim-left' : 'pslzme-marquee-text-anim-right' ?> ">
+            <div class="pslzme-marquee-inner">
+                <p><?php echo esc_html( $content_one ); ?></p>
+            </div>
+        </div>
+        
+        <div class="pslzme-marquee-item <?= $animationDirection === 'left' ? 'pslzme-marquee-text-anim-left' : 'pslzme-marquee-text-anim-right' ?> ">
+            <div class="pslzme-marquee-inner">
+                <?php if(!empty($divider_url)) :?>
+                   <img
+                        class="pslzme-marquee-divider"
+                        src="<?php echo esc_url( $divider_url ); ?>"
+                        alt=""
+                    >
+                <?php else: ?>
+                    <p><?php echo esc_html( $content_two ); ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <div class="pslzme-marquee-item <?= $animationDirection === 'left' ? 'pslzme-marquee-text-anim-left' : 'pslzme-marquee-text-anim-right' ?> ">
+            <div class="pslzme-marquee-inner">
+                <?php if(!empty($divider_url)): ?>
+                    <p><?php echo esc_html( $content_two ); ?></p>
+                <?php else: ?>
+                    <p><?php echo esc_html( $content_one ); ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <div class="pslzme-marquee-item <?= $animationDirection === 'left' ? 'pslzme-marquee-text-anim-left' : 'pslzme-marquee-text-anim-right' ?> ">
+            <div class="pslzme-marquee-inner">
+                <?php if(!empty($divider_url)) :?>
+                   <img
+                        class="pslzme-marquee-divider"
+                        src="<?php echo esc_url( $divider_url ); ?>"
+                        alt=""
+                    >
+                <?php else: ?>
+                    <p><?php echo esc_html( $content_two ); ?></p>
+                <?php endif; ?>
             </div>
         </div>
     </div>
